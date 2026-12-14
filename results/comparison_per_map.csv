@@ -1,13 +1,16 @@
-Seed,Type,Strategy,Total Nectar Collected,Travel Distance,Energy Consumption,Successful Hive Returns,Execution Time (s)
-0,Search-Based,A* + Nearest Flower,80,46,60,1,0.0001
-0,Optimized,Hill Climbing,85,48,60,1,0.0631
-0,Optimized,Genetic Algorithm,85,48,60,1,0.4994
-0,Learning-Based,Q-Learning,80,50,60,1,0.3309
-1,Search-Based,A* + Nearest Flower,60,38,48,1,0.0
-1,Optimized,Hill Climbing,85,46,58,1,0.0562
-1,Optimized,Genetic Algorithm,85,46,58,1,0.5014
-1,Learning-Based,Q-Learning,75,48,58,1,0.3422
-2,Search-Based,A* + Nearest Flower,95,44,60,1,0.0
-2,Optimized,Hill Climbing,95,40,56,1,0.0782
-2,Optimized,Genetic Algorithm,95,42,58,1,0.5325
-2,Learning-Based,Q-Learning,95,44,60,1,0.3972
+Seed,Type,Strategy,Total Nectar Collected,Travel Distance,Energy Consumption,Successful Hive Returns,Execution Time (s),Preprocessing Time (s),Total Execution Time (s)
+0,Search-Based,A* + Nearest Flower,80,46,60,1,0.0,0.0058,0.0058
+0,Search-Based,UCS + Nearest Flower,80,46,60,1,0.0,0.0208,0.0208
+0,Optimized,Hill Climbing,85,48,60,1,0.0326,0.0058,0.0384
+0,Optimized,Genetic Algorithm,85,48,60,1,0.3312,0.0058,0.337
+0,Learning-Based,Q-Learning,80,50,60,1,0.2074,0.0058,0.2131
+1,Search-Based,A* + Nearest Flower,60,38,48,1,0.0,0.0051,0.0051
+1,Search-Based,UCS + Nearest Flower,60,38,48,1,0.0,0.0148,0.0148
+1,Optimized,Hill Climbing,85,46,58,1,0.0327,0.0051,0.0377
+1,Optimized,Genetic Algorithm,85,46,58,1,0.2634,0.0051,0.2685
+1,Learning-Based,Q-Learning,70,48,56,1,0.1791,0.0051,0.1842
+2,Search-Based,A* + Nearest Flower,95,44,60,1,0.0,0.0035,0.0036
+2,Search-Based,UCS + Nearest Flower,95,44,60,1,0.0,0.0105,0.0105
+2,Optimized,Hill Climbing,95,40,56,1,0.0467,0.0035,0.0502
+2,Optimized,Genetic Algorithm,95,42,58,1,0.2839,0.0035,0.2875
+2,Learning-Based,Q-Learning,85,48,60,1,0.2538,0.0035,0.2574

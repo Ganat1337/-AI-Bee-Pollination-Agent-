@@ -25,10 +25,10 @@ def compute_metrics(result):
         "Travel Distance": result["distance"],
         "Energy Consumption": result["energy_used"],
         "Successful Hive Returns": 1 if result["returned"] else 0,
-        "Execution Time (s)": round(result["seconds"], 4),
-        "Preprocessing Time (s)": round(result.get("preprocessing_seconds", 0.0), 4),
+        "Execution Time (s)": round(result["seconds"], 6),
+        "Preprocessing Time (s)": round(result.get("preprocessing_seconds", 0.0), 6),
         "Total Execution Time (s)": round(
-            result["seconds"] + result.get("preprocessing_seconds", 0.0), 4
+            result["seconds"] + result.get("preprocessing_seconds", 0.0), 6
         ),
     }
 
