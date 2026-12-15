@@ -8,7 +8,7 @@ An intelligent bee-agent simulation in a grid-based garden. The bee collects nec
 - **Search:** Uniform Cost Search (UCS) and A* find obstacle-free routes. Both algorithms are evaluated with a nearest-feasible-flower policy.
 - **Reinforcement learning:** Q-Learning learns which flower to visit next (or when to return) using nectar rewards, travel/collection energy costs, visited flowers, and the bee's remaining energy.
 - **Optimization:** Hill Climbing and a Genetic Algorithm optimize flower visitation order while checking that each selected flower still permits a safe return.
-- **Visualization:** Pygame simulation and plots visualize the garden, bee routes, energy, and training/evaluation results.
+- **Visualization:** The Pygame simulation offers A* Nearest Flower, A* Best Nectar Ratio, UCS Nearest Flower, Hill Climbing, Genetic Algorithm, and Q-Learning, with plots for routes, energy, and training/evaluation results.
 - **Evaluation:** Search, learning, and optimization strategies are compared on identical seeded gardens.
 
 ## Evaluation metrics
@@ -49,7 +49,13 @@ The Q-Learning learning curve plots the reward (episode return) for each trainin
 
 ## Run the interactive simulation
 
-Launch the Pygame interface using the project's GUI entry point/instructions in `gui/simulation_ui.py`. Select a strategy and use the on-screen controls to inspect the garden and planned/actual route.
+From the repository root, run:
+
+```bash
+python -m gui.simulation_ui
+```
+
+Select a strategy and use the on-screen controls to inspect the garden and planned/actual route.
 
 ## Repository layout
 
