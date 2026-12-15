@@ -39,17 +39,20 @@ def check_result(env, result):
     route = result["route"]
     collect = getattr(env, "collect_cost", 2)
 
-    if route[0] != env.hive or route[-1] != env.hive:
-        problems.append("route does not start and end at the hive")
+    if not route:
+        problems.append("route is empty")
+    else:
+        if route[0] != env.hive or route[-1] != env.hive:
+            problems.append("route does not start and end at the hive")
 
-    for a, b in zip(route, route[1:]):
-        one_step = abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1
-        if not one_step or b in env.obstacles:
-            problems.append(f"bad step {a} -> {b}")
-            break
+        for a, b in zip(route, route[1:]):
+            one_step = abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1
+            if not one_step or b in env.obstacles:
+                problems.append(f"bad step {a} -> {b}")
+                break
 
-    if len(route) - 1 != result["distance"]:
-        problems.append("distance does not match the route length")
+        if len(route) - 1 != result["distance"]:
+            problems.append("distance does not match the route length")
 
     expected_energy = result["distance"] + collect * len(result["visited"])
     if result["energy_used"] != expected_energy:
