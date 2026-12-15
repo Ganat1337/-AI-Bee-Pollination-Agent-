@@ -11,6 +11,7 @@ import pygame
 
 from environment.garden import BeeGarden
 from search.astar import build_distance_matrix
+from search.ucs import uniform_cost_search
 from evaluation.search_based import search_based_strategy
 from evaluation.metrics import check_result
 from evaluation.compare import compare_strategies
@@ -45,10 +46,25 @@ ROSE = (225, 29, 72)
 STRATEGIES = [
     ("astar_nearest", "A* Nearest Flower"),
     ("astar_ratio", "A* Best Nectar Ratio"),
+    ("ucs_nearest", "UCS Nearest Flower"),
     ("hill_climbing", "Hill Climbing"),
     ("genetic", "Genetic Algorithm"),
     ("q_learning", "Q-Learning"),
 ]
+
+
+def build_ucs_distance_matrix(env):
+    """Build pairwise UCS paths and costs between the hive and flowers."""
+    locations = [env.hive] + list(env.flowers.keys())
+    matrix = {}
+    for start in locations:
+        for goal in locations:
+            if start == goal:
+                matrix[(start, goal)] = ([start], 0)
+            else:
+                matrix[(start, goal)] = uniform_cost_search(env, start, goal)
+    return matrix
+
 
 SPEED_OPTIONS = [
     ("0.5x", 18),
@@ -371,11 +387,12 @@ def run_simulation_ui():
     size = 15
     n_flowers = 10
     seed = 0
-    strategy_idx = 4  # Q-Learning by default
+    strategy_idx = len(STRATEGIES) - 1
     speed_idx = 1     # 1x
 
     env = None
     matrix = None
+    ucs_matrix = None
     result = None
     problems = []
     timeline = []
@@ -384,16 +401,21 @@ def run_simulation_ui():
     tick_counter = 0
 
     def rebuild_garden_and_run(new_garden=True):
-        nonlocal env, matrix, result, problems, timeline, step_idx, playing
+        nonlocal env, matrix, ucs_matrix, result, problems, timeline, step_idx, playing
         if new_garden or env is None:
             env = BeeGarden(width=size, height=size, n_flowers=n_flowers, seed=seed)
             matrix = build_distance_matrix(env)
+            ucs_matrix = None
 
         key = STRATEGIES[strategy_idx][0]
         if key == "astar_nearest":
             result = search_based_strategy(env, matrix=matrix, rule="nearest")
         elif key == "astar_ratio":
             result = search_based_strategy(env, matrix=matrix, rule="best_ratio")
+        elif key == "ucs_nearest":
+            if ucs_matrix is None:
+                ucs_matrix = build_ucs_distance_matrix(env)
+            result = search_based_strategy(env, matrix=ucs_matrix, rule="nearest")
         elif key == "hill_climbing":
             result = hill_climbing_strategy(env, matrix=matrix)
         elif key == "genetic":
@@ -416,7 +438,7 @@ def run_simulation_ui():
 
     strategy_buttons = []
     for i, (_, label) in enumerate(STRATEGIES):
-        strategy_buttons.append(Button((24, 224 + i * 38, 286, 32), label))
+        strategy_buttons.append(Button((24, 224 + i * 32, 286, 28), label))
 
     btn_play_run = Button((24, 426, 286, 38), "Play Bee Flight", accent=True)
     btn_plot_curve = Button((24, 476, 138, 32), "Training Curve")
@@ -478,7 +500,12 @@ def run_simulation_ui():
                             show=True,
                         )
                 elif btn_benchmark.clicked(pos):
-                    _, summary, _ = compare_strategies(seeds=(0, 1, 2), size=size, n_flowers=n_flowers)
+                    _, summary, _ = compare_strategies(
+                        seeds=(0, 1, 2),
+                        size=size,
+                        n_flowers=n_flowers,
+                        save_csv=False,
+                    )
                     plot_strategy_comparison(summary, show=True)
                 elif btn_reset.clicked(pos):
                     playing = False
