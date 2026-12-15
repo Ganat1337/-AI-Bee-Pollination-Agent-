@@ -1,16 +1,16 @@
 Seed,Type,Strategy,Total Nectar Collected,Travel Distance,Energy Consumption,Successful Hive Returns,Execution Time (s),Preprocessing Time (s),Total Execution Time (s)
-0,Search-Based,A* + Nearest Flower,80,46,60,1,0.0,0.0058,0.0058
-0,Search-Based,UCS + Nearest Flower,80,46,60,1,0.0,0.0208,0.0208
-0,Optimized,Hill Climbing,85,48,60,1,0.0326,0.0058,0.0384
-0,Optimized,Genetic Algorithm,85,48,60,1,0.3312,0.0058,0.337
-0,Learning-Based,Q-Learning,80,50,60,1,0.2074,0.0058,0.2131
-1,Search-Based,A* + Nearest Flower,60,38,48,1,0.0,0.0051,0.0051
-1,Search-Based,UCS + Nearest Flower,60,38,48,1,0.0,0.0148,0.0148
-1,Optimized,Hill Climbing,85,46,58,1,0.0327,0.0051,0.0377
-1,Optimized,Genetic Algorithm,85,46,58,1,0.2634,0.0051,0.2685
-1,Learning-Based,Q-Learning,70,48,56,1,0.1791,0.0051,0.1842
-2,Search-Based,A* + Nearest Flower,95,44,60,1,0.0,0.0035,0.0036
-2,Search-Based,UCS + Nearest Flower,95,44,60,1,0.0,0.0105,0.0105
-2,Optimized,Hill Climbing,95,40,56,1,0.0467,0.0035,0.0502
-2,Optimized,Genetic Algorithm,95,42,58,1,0.2839,0.0035,0.2875
-2,Learning-Based,Q-Learning,85,48,60,1,0.2538,0.0035,0.2574
+0,Search-Based,A* + Nearest Flower,80,46,60,1,7.1e-05,0.00862,0.008691
+0,Search-Based,UCS + Nearest Flower,80,46,60,1,3.6e-05,0.027127,0.027164
+0,Optimized,Hill Climbing,85,48,60,1,0.055821,0.00862,0.064441
+0,Optimized,Genetic Algorithm,85,48,60,1,0.503085,0.00862,0.511705
+0,Learning-Based,Q-Learning,80,50,60,1,0.342131,0.00862,0.350751
+1,Search-Based,A* + Nearest Flower,60,38,48,1,4e-05,0.008983,0.009023
+1,Search-Based,UCS + Nearest Flower,60,38,48,1,2.6e-05,0.027996,0.028022
+1,Optimized,Hill Climbing,85,46,58,1,0.056566,0.008983,0.065549
+1,Optimized,Genetic Algorithm,85,46,58,1,0.505153,0.008983,0.514137
+1,Learning-Based,Q-Learning,70,48,56,1,0.300895,0.008983,0.309879
+2,Search-Based,A* + Nearest Flower,95,44,60,1,6.1e-05,0.006285,0.006346
+2,Search-Based,UCS + Nearest Flower,95,44,60,1,3.6e-05,0.023408,0.023445
+2,Optimized,Hill Climbing,95,40,56,1,0.082865,0.006285,0.08915
+2,Optimized,Genetic Algorithm,95,42,58,1,0.528819,0.006285,0.535104
+2,Learning-Based,Q-Learning,85,48,60,1,0.393322,0.006285,0.399607

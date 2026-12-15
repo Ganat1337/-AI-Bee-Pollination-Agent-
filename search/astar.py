@@ -43,10 +43,11 @@ def search_greedy_strategy(env):
     """4. Greedy Strategy with Energy Safety Check (Ensures the bee can return safely)."""
     current_pos = env.hive
     current_energy = env.energy_limit
+    collect_cost = getattr(env, "collect_cost", 2)
     total_nectar = 0
     visited_flowers = set()
     
-    print("--- 🐝 Starting Search-Based Brain Simulation (Greedy + Energy Check) ---")
+    print("--- Starting Search-Based Brain Simulation (Greedy + Energy Check) ---")
     
     while len(visited_flowers) < len(env.flowers):
         best_flower = None
@@ -58,31 +59,31 @@ def search_greedy_strategy(env):
                 path_to_flower, cost_to_flower = a_star_search(env, current_pos, flower)
                 path_to_hive, cost_to_hive = a_star_search(env, flower, env.hive)
                 
-                # Safety Condition: Energy must cover trip to flower AND trip back to hive
+                # Include collection energy before committing to a safe return.
                 if path_to_flower and path_to_hive:
-                    if current_energy >= (cost_to_flower + cost_to_hive):
+                    if current_energy >= (cost_to_flower + collect_cost + cost_to_hive):
                         if cost_to_flower < min_cost:
                             min_cost = cost_to_flower
                             best_flower = flower
                             best_path = path_to_flower
                             
         if not best_flower:
-            print("⚠️ Remaining energy is not enough to visit a new flower and return safely.")
+            print("Remaining energy is not enough to visit a new flower and return safely.")
             break
             
-        current_energy -= min_cost
+        current_energy -= min_cost + collect_cost
         total_nectar += env.flowers[best_flower]
         visited_flowers.add(best_flower)
         current_pos = best_flower
-        print(f"🌸 Visited flower at {best_flower} | Total Nectar: {total_nectar} | Remaining Energy: {current_energy}")
+        print(f"Visited flower at {best_flower} | Total Nectar: {total_nectar} | Remaining Energy: {current_energy}")
 
     # Final return to the hive
     path_back, cost_back = a_star_search(env, current_pos, env.hive)
     if path_back and current_energy >= cost_back:
         current_energy -= cost_back
-        print(f"🏠 Bee successfully returned to the hive! Final Total Nectar: {total_nectar} | Remaining Energy: {current_energy}")
+        print(f"Bee successfully returned to the hive! Final Total Nectar: {total_nectar} | Remaining Energy: {current_energy}")
     else:
-        print("❌ The bee failed to return back to the hive!")
+        print("The bee failed to return back to the hive!")
 if __name__ == "__main__":
     from environment.garden import BeeGarden
 
