@@ -1,6 +1,6 @@
 Type,Strategy,Total Nectar Collected,Travel Distance,Energy Consumption,Successful Hive Returns,Execution Time (s),Preprocessing Time (s),Total Execution Time (s),Runs
-Search-Based,A* + Nearest Flower,78.3333,42.6667,56.0,3,0.0001,0.008,0.008,3
-Search-Based,UCS + Nearest Flower,78.3333,42.6667,56.0,3,0.0,0.0262,0.0262,3
-Optimized,Hill Climbing,88.3333,44.6667,58.0,3,0.0651,0.008,0.073,3
-Optimized,Genetic Algorithm,88.3333,45.3333,58.6667,3,0.5124,0.008,0.5203,3
-Learning-Based,Q-Learning,78.3333,48.6667,58.6667,3,0.3454,0.008,0.3534,3
+Search-Based,A* + Nearest Flower,78.3333,42.6667,56.0,3,0.0,0.0045,0.0045,3
+Search-Based,UCS + Nearest Flower,78.3333,42.6667,56.0,3,0.0,0.0155,0.0155,3
+Optimized,Hill Climbing,88.3333,44.6667,58.0,3,0.0381,0.0045,0.0426,3
+Optimized,Genetic Algorithm,88.3333,45.3333,58.6667,3,0.3055,0.0045,0.31,3
+Learning-Based,Q-Learning,78.3333,48.6667,58.6667,3,0.1881,0.0045,0.1926,3
